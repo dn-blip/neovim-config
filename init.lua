@@ -265,6 +265,18 @@ autocmd('BufReadPost', {
     end,
 })
 
+autocmd('BufWritePre', {
+    callback = function(args)
+        if args.match:match('^%w%w+://') then
+            return
+        end
+        local dir = vim.fn.fnamemodify(args.file, ':p:h')
+        if vim.fn.isdirectory(dir) == 0 then
+            vim.fn.mkdir(dir, 'p')
+        end
+    end,
+})
+
 autocmd('BufWritePost', {
     callback = function()
         require('lint').try_lint()

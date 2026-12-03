@@ -37,8 +37,8 @@ local maketags = function()
 end
 
 if vim.fn.executable("rg") == 1 then
-    vim.opt.grepprg = "rg --vimgrep --smart-case"
-    vim.opt.grepformat = "%f:%l:%c:%m"
+    opt.grepprg = "rg --vimgrep --smart-case"
+    opt.grepformat = "%f:%l:%c:%m"
 end
 
 -- All the stuff I'm not implementing myself. Pretty clean.

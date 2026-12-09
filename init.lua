@@ -1,6 +1,5 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
-vim.g.cc = 'zig cc'
 vim.g.loaded_netrwPlugin = 1
 
 local gh = function(url) return 'https://github.com/' .. url end
@@ -9,32 +8,6 @@ local autocmd = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup
 local opt = vim.opt
 local map = vim.keymap.set
-
---- use <C-x><C-f> for file completion
---- use <C-x><C-o> for omnicompletion triggers
---- use <C-]> for definition under cursor
---- use <Tab> in the cmdline for completion
--- use <C-t> for going back one level in history (Back button)
--- <gC-}> for showing an interactive selection menu if a tag is duplicated
--- ':tags' for showing a history stack of our tag journey
-
--- ':pack update' for updating plugins,
-
---- TODO: Make this check for already-generated ctags files and append with -a.
-local maketags = function()
-    -- CTags is basically LSP but no 'S' or 'P'.
-    if vim.fn.executable('ctags') ~= 1 then
-        vim.notify('ctags is either not installed, or not in $PATH.', vim.log.levels.INFO)
-        return
-    else
-        vim.fn.jobstart({ 'ctags', '-R', '.' }, {
-            detach = true,
-            on_exit = function(_, code)
-                if code ~= 0 then vim.notify('ctags failed for some reason', vim.log.levels.INFO) end
-            end,
-        })
-    end
-end
 
 if vim.fn.executable("rg") == 1 then
     opt.grepprg = "rg --vimgrep --smart-case"
@@ -48,7 +21,6 @@ vim.pack.add({
     { src = gh('mfussenegger/nvim-lint') },
     { src = gh('stevearc/oil.nvim') },
     { src = gh('stevearc/conform.nvim') },
-    { src = gh('voldikss/vim-floaterm') },
 })
 
 ----- options -----
@@ -101,8 +73,6 @@ opt.ttimeoutlen = 10
 opt.updatetime = 100
 
 vim.cmd([[filetype plugin indent on]])
-
-
 
 map('i', 'jj', '<ESC>')
 
@@ -306,11 +276,10 @@ autocmd('FileType', {
 local delete_qf_line = function()
     local qf = vim.fn.getqflist()
 
-    -- remove and update list
     table.remove(qf, vim.fn.line('.'))
 
     vim.fn.setqflist(qf, 'r')
-
+    
     vim.fn.cmd('copen')
     local total_lines = #qf
     local target_line = math.min(vim.fn.line('.'), total_lines)
@@ -334,7 +303,6 @@ autocmd({ 'FileType', 'BufWinEnter' }, {
         end
     end,
 })
-
 
 -- Default theme with Nord accents
 vim.cmd('colorscheme default')

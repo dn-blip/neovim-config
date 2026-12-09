@@ -21,6 +21,7 @@ vim.pack.add({
     { src = gh('mfussenegger/nvim-lint') },
     { src = gh('stevearc/oil.nvim') },
     { src = gh('stevearc/conform.nvim') },
+    { src = gh('romus204/tree-sitter-manager.nvim') },
 })
 
 ----- options -----

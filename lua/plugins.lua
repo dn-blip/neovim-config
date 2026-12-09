@@ -187,6 +187,18 @@ local setup_mini = function()
     })
 end
 
+local setup_treesitter = function()
+    require("tree-sitter-manager").setup({
+        auto_install = true,
+  --    Use built-in Neovim treesitter parsers
+        noauto_install = {
+            "c", "lua", "markdown", "markdown_inline", "query", "vim", "vimdoc"
+        },
+
+        highlight = { 'lua', 'c', 'cpp',  'python', 'html', 'css', 'zig', 'go' },
+    })
+end
+
 local setup = function()
     setup_mason()
     setup_oil()

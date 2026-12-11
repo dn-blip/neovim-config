@@ -10,7 +10,7 @@ DEPENDENCIES
   - Python 3,
   - tree-sitter-cli,
   - git,
-  These can all be installed with your package manager. I use
+  These can all be installed with your package manager (or cargo-binstall). I use
   mason.nvim for language servers, formatters and other language-related
   tools.
 
@@ -20,7 +20,7 @@ INSTALL
   neovim.
 
 CREDITS
-  A good portion of the code comes from Rosh404's own dotfiles:
+  Some of the code comes from Rosh404's own dotfiles:
   https://github.com/Rosh404/dotfiles
-  This was the reason I aggressively stripped my configuration
-  down to just a couple files.
+  As well as other configurations I discovered through the Neovim subreddit.
+  These were the reason I aggressively stripped my configuration.

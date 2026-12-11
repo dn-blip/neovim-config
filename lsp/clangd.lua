@@ -15,7 +15,7 @@ local function switch_source_header(bufnr, client)
             vim.notify('corresponding file cannot be determined')
             return
         end
-        vim.cmd.edit(vim.uri_to_fname(result))
+        vim.cmd('edit ' .. vim.uri.to_fname(result))
     end, bufnr)
 end
 
@@ -57,7 +57,6 @@ return {
         '--offset-encoding=utf-8',
     },
 
-    --filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
     filetypes = { 'cpp', 'objc', 'objcpp', 'cuda' },
 
     root_markers = {
@@ -66,7 +65,7 @@ return {
         '.clang-format',
         'compile_commands.json',
         'compile_flags.txt',
-        'configure.ac', -- AutoTools
+        'configure.ac',
         '.git',
     },
 

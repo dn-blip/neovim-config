@@ -115,6 +115,9 @@ map("n", "<leader>pg", function()
 	require("mini.pick").builtin.grep_live()
 end, { desc = "[p]ick [g]rep (mini.nvim)" })
 
+map("n", "]t", "<cmd>tabnext<CR>", { desc = "Tab forward." })
+map("n", "[t", "<cmd>tabprev<CR>", { desc = "Tab backward." })
+
 map({ "n", "v" }, "<leader>f", "<cmd>Oil<cr>", { desc = "Open oil.nvim" })
 
 map({ "n", "x", "o" }, "s", "<Plug>(leap)")
@@ -289,6 +292,8 @@ autocmd("BufWritePre", {
 		if vim.fn.isdirectory(dir) == 0 then
 			vim.fn.mkdir(dir, "p")
 		end
+
+		require("mini.trailspace").trim()
 	end,
 })
 
@@ -384,5 +389,7 @@ autocmd({ "FileType", "BufWinEnter" }, {
 		end
 	end,
 })
+
+vim.cmd("colorscheme falcon")
 
 -- end of my config!

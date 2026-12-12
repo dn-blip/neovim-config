@@ -140,6 +140,7 @@ local setup_mini = function()
 	require("mini.pairs").setup()
 
 	require("mini.statusline").setup({ use_icons = false })
+	require("mini.trailspace").setup()
 
 	local miniclue = require("mini.clue")
 

@@ -6,6 +6,7 @@ local setup_mason = function()
 		"selene",
 		"clangd",
 		"lua-language-server",
+		"basedpyright",
 		"ruff",
 		"superhtml",
 		"csskit",
@@ -123,23 +124,17 @@ local setup_codetools = function()
 end
 
 local setup_mini = function()
-	require("mini.animate").setup()
-	require("mini.bracketed").setup({
-		treesitter = { suffix = "", options = {} },
-	})
-
-	require("mini.diff").setup()
-	require("mini.git").setup()
-
-	require("mini.icons").setup({ style = "ascii" })
-	require("mini.indentscope").setup()
-
-	require("mini.move").setup()
+	require("mini.icons").setup()
 	require("mini.notify").setup()
 	require("mini.pick").setup()
 	require("mini.pairs").setup()
-
-	require("mini.statusline").setup({ use_icons = false })
+	require("mini.bracketed").setup()
+	require("mini.ai").setup()
+	require("mini.indentscope").setup()
+	require("mini.move").setup()
+	require("mini.git").setup()
+	require("mini.diff").setup()
+	require("mini.statusline").setup()
 
 	local miniclue = require("mini.clue")
 

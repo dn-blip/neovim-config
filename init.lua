@@ -19,7 +19,6 @@ if vim.fn.executable("rg") == 1 then
 	opt.grepformat = "%f:%l:%c:%m"
 end
 
--- All the stuff I'm not implementing myself. Pretty clean.
 vim.pack.add({
 	{ src = cb("andyg/leap.nvim") },
 	{ src = gh("nvim-mini/mini.nvim") },
@@ -113,7 +112,7 @@ map("n", "<leader>ph", function()
 end, { desc = "[p]ick [h]elp menu entries (mini.nvim)" })
 
 map("n", "<leader>pg", function()
-	require("mini.pick").builtin.grep()
+	require("mini.pick").builtin.grep_live()
 end, { desc = "[p]ick [g]rep (mini.nvim)" })
 
 map({ "n", "v" }, "<leader>f", "<cmd>Oil<cr>", { desc = "Open oil.nvim" })
@@ -386,4 +385,4 @@ autocmd({ "FileType", "BufWinEnter" }, {
 	end,
 })
 
--- end of my config! --
+-- end of my config!

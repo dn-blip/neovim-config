@@ -30,12 +30,12 @@ vim.pack.add({
 })
 
 ----- options -----
-vim.o.winborder = "single"
-vim.o.pumborder = "single"
+vim.o.winborder = "none"
+vim.o.pumborder = "none"
 vim.o.complete = ".,w,b,o,u,t"
 vim.o.completeopt = "fuzzy,menuone,noselect"
 vim.o.wildmode = "longest:full,full"
-vim.o.wildoptions = "pum"
+vim.o.wildoptions = "fuzzy,pum,tagfile"
 
 opt.encoding = "utf-8"
 opt.matchpairs = { "(:)", "{:}", "[:]", "<:>" }
@@ -118,7 +118,9 @@ end, { desc = "[p]ick [g]rep (mini.nvim)" })
 map("n", "]t", "<cmd>tabnext<CR>", { desc = "Tab forward." })
 map("n", "[t", "<cmd>tabprev<CR>", { desc = "Tab backward." })
 
-map({ "n", "v" }, "<leader>f", "<cmd>Oil<cr>", { desc = "Open oil.nvim" })
+map("n", "<leader>f", function()
+	require("oil").toggle_float(nil, { vertical = true }, nil)
+end, { desc = "Open oil.nvim in floating buffer. " })
 
 map({ "n", "x", "o" }, "s", "<Plug>(leap)")
 map("n", "S", "<Plug>(leap-from-window)")
@@ -340,6 +342,7 @@ autocmd("FileType", {
 		vim.opt_local.shiftwidth = 2
 		vim.opt_local.expandtab = true
 		vim.opt_local.cindent = true
+		vim.opt_local.matchpairs = { "(:)", "{:}", "[:]", "<:>", "=:;" }
 	end,
 })
 

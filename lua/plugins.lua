@@ -46,26 +46,12 @@ local setup_oil = function()
 		delete_to_trash = true,
 		watch_for_changes = true,
 		columns = {
-			"icons",
-			"permissions",
 			"size",
 			"mtime",
 		},
 		keymaps = {
-			["g?"] = { "actions.show_help", mode = "n" },
-			["h"] = { "actions.parent", mode = "n" },
-			["l"] = function()
-				local entry = require("oil").get_cursor_entry()
-				if entry and entry.type ~= "directory" then
-					return
-				else
-					require("oil").select()
-				end
-			end,
 			["<Tab>"] = "actions.preview",
-			["<CR>"] = "actions.select",
 			["q"] = "actions.close",
-			["<C-c>"] = "actions.close",
 		},
 	})
 end
@@ -73,9 +59,7 @@ end
 local setup_codetools = function()
 	vim.diagnostic.config({
 		underline = true,
-		virtual_text = false,
 		severity_sort = true,
-		update_in_insert = true,
 
 		signs = {
 			text = {
@@ -123,19 +107,17 @@ local setup_codetools = function()
 end
 
 local setup_mini = function()
-	require("mini.animate").setup()
 	require("mini.bracketed").setup({
 		treesitter = { suffix = "", options = {} },
+		oldfiles = { suffix = "", options = {} },
 	})
 
 	require("mini.diff").setup()
 	require("mini.git").setup()
 
-	require("mini.icons").setup({ style = "ascii" })
 	require("mini.indentscope").setup()
 
 	require("mini.move").setup()
-	require("mini.notify").setup()
 	require("mini.pick").setup()
 	require("mini.pairs").setup()
 
@@ -187,10 +169,9 @@ local setup_mini = function()
 end
 
 local setup_treesitter = function()
-	require("tree-sitter-manager").setup({
-		auto_install = true,
-		--    Use built-in Neovim treesitter parsers
-		noauto_install = {
+	local ts = require("tree-sitter-manager")
+	ts.setup({
+		assume_installed = {
 			"c",
 			"lua",
 			"markdown",
@@ -200,7 +181,18 @@ local setup_treesitter = function()
 			"vimdoc",
 		},
 
+		ensure_installed = {
+			"html",
+			"css",
+			"python",
+			"zig",
+		},
+
 		highlight = { "lua", "c", "cpp", "python", "html", "css", "zig", "go" },
+
+		nerdfont = false,
+
+		border = vim.o.winborder,
 	})
 end
 

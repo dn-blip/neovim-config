@@ -1,5 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+vim.g.loaded_nvim_dir_plugin = 1
+vim.g.loaded_netrw_plugin = 1
 
 local gh = function(url)
 	return "https://github.com/" .. url
@@ -11,8 +13,9 @@ end
 
 local autocmd = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup
-local opt = vim.opt
 local map = vim.keymap.set
+
+local opt = vim.opt
 
 if vim.fn.executable("rg") == 1 then
 	opt.grepprg = "rg --vimgrep --smart-case"
@@ -63,6 +66,7 @@ opt.hlsearch = false
 opt.colorcolumn = "80,100"
 
 opt.scrolloff = 8
+opt.shadafile = "NONE"
 opt.wrap = true
 
 opt.history = 100
@@ -89,7 +93,6 @@ local function togglequickfix()
 	end
 end
 
-map("i", "jj", "<ESC>")
 map("n", ";", ":")
 
 map("n", "<leader>w", "<cmd>w<CR>", { desc = "save current buffer." })
@@ -115,8 +118,7 @@ map("n", "<leader>pg", function()
 	require("mini.pick").builtin.grep_live()
 end, { desc = "[p]ick [g]rep (mini.nvim)" })
 
-map("n", "]t", "<cmd>tabnext<CR>", { desc = "Tab forward." })
-map("n", "[t", "<cmd>tabprev<CR>", { desc = "Tab backward." })
+map({ "n", "x" }, "<leader>gc", "<cmd>lua MiniGit.show_at_cursor()<CR>", { desc = "[g]it show at [c]ursor" })
 
 map("n", "<leader>f", function()
 	require("oil").toggle_float(nil, { vertical = true }, nil)
@@ -124,9 +126,11 @@ end, { desc = "Open oil.nvim in floating buffer. " })
 
 map({ "n", "x", "o" }, "s", "<Plug>(leap)")
 map("n", "S", "<Plug>(leap-from-window)")
+map({ "x", "o" }, "x", "<Plug>(leap-next-to)")
 
 -- Visit (jump - operate - jump back)
-map({ "n", "x", "o" }, "gs", "<Plug>(leap-visit)")
+map({ "n", "x", "o" }, "gs", "<Plug>(leap-visit)", { desc = "(leap.nvim) visit" })
+
 map({ "x", "o" }, "ar", "<Plug>(leap-visit-text-object)")
 map({ "x", "o" }, "ir", "<Plug>(leap-visit-inner-text-object)")
 
@@ -134,6 +138,24 @@ map("o", "rr", function() -- "visit line" shortcut
 	return (vim.v.count == 0 and "1" or "") .. "<Plug>(leap-visit)"
 end, { expr = true })
 
+autocmd("User", { -- automatic paste on return
+	pattern = "VisitDone",
+	group = augroup("Visit", {}),
+	callback = function(event)
+		if event.data.register:match('["*+]') and (event.data.mode:match("^[vV\22]") or (vim.v.operator == "y")) then
+			vim.cmd("normal! p")
+		end
+	end,
+})
+
+-- Treeselect
+map({ "x", "o" }, "an", function()
+	require("leap.treesitter").select({
+		opts = require("leap.user").with_traversal_keys("n", "N"),
+	})
+end)
+
+-- taken from Neovim github issue #35303
 local function pack_clean()
 	local active_plugins = {}
 	local unused_plugins = {}
@@ -171,14 +193,7 @@ autocmd("User", { -- automatic paste on return
 	end,
 })
 
--- Treeselect
-map({ "x", "o" }, "an", function()
-	require("leap.treesitter").select({
-		opts = require("leap.user").with_traversal_keys("n", "N"),
-	})
-end)
-
-require("plugins").setup()
+require("dnblip").setup()
 
 function _G.mywinbar()
 	local filename = vim.fn.expand("%:~:.")
@@ -200,22 +215,14 @@ opt.winbar = "%{%v:lua.mywinbar()%}"
 -- Highlight yanked text
 autocmd("TextYankPost", {
 	pattern = "*",
+	group = augroup("my.yankhiglight", { clear = true }),
 	callback = function()
-		vim.hl.hl_op({ higroup = "Visual", timeout = 300 })
-	end,
-	group = augroup("YankHighlight", { clear = true }),
-})
-
-autocmd("TextYankPost", {
-	pattern = "*",
-	callback = function()
-		vim.hl.hl_op()
+		vim.hl.hl_op({ higroup = "Visual" })
 	end,
 })
 
 vim.lsp.enable({
 	"clangd",
-	"filepaths_ls",
 	"gofmt",
 	"gopls",
 	"lua_ls",

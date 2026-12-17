@@ -115,8 +115,6 @@ local setup_mini = function()
 	require("mini.diff").setup()
 	require("mini.git").setup()
 
-	require("mini.indentscope").setup()
-
 	require("mini.move").setup()
 	require("mini.pick").setup()
 	require("mini.pairs").setup()

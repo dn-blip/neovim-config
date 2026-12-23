@@ -3,9 +3,7 @@ local M = {}
 local setup_mason = function()
 	local ensure_installed = {
 		"stylua",
-		"selene",
 		"clangd",
-		"lua-language-server",
 		"ruff",
 		"superhtml",
 		"csskit",
@@ -76,7 +74,6 @@ local setup_codetools = function()
 	})
 
 	require("lint").linters_by_ft = {
-		lua = { "selene" },
 		python = { "ruff" },
 		c = { "cppcheck" },
 		cpp = { "cppcheck" },

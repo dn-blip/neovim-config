@@ -24,12 +24,13 @@ end
 
 vim.pack.add({
 	{ src = cb("andyg/leap.nvim") },
-	{ src = gh("nvim-mini/mini.nvim") },
+	{ src = gh("ludovicchabant/vim-gutentags") },
 	{ src = gh("mason-org/mason.nvim") },
 	{ src = gh("mfussenegger/nvim-lint") },
-	{ src = gh("stevearc/oil.nvim") },
-	{ src = gh("stevearc/conform.nvim") },
+	{ src = gh("nvim-mini/mini.nvim") },
 	{ src = gh("romus204/tree-sitter-manager.nvim") },
+	{ src = gh("stevearc/conform.nvim") },
+	{ src = gh("stevearc/oil.nvim") },
 })
 
 ----- options -----
@@ -221,53 +222,18 @@ autocmd("TextYankPost", {
 	end,
 })
 
+autocmd("FileType", {
+	pattern = "lua",
+	callback = function()
+		vim.bo.omnifunc = "v:lua.vim.lua_omnifunc"
+	end,
+})
+
 vim.lsp.enable({
 	"clangd",
 	"gofmt",
 	"gopls",
-	"lua_ls",
 	"superhtml",
-})
-
--- TODO: Find a better way to implement this, or replace everything with tags and a linter..
-autocmd("LspAttach", {
-	group = augroup("my.lsp", { clear = true }),
-	callback = function(ev)
-		local opts = { buffer = ev.buf, silent = true }
-		local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
-		-- Keymaps for things to do with the LSP server
-		if client:supports_method("textDocument/definition") then
-			map("n", "gd", vim.lsp.buf.definition, opts)
-		end
-
-		if client:supports_method("textDocument/declaration") then
-			map("n", "gD", vim.lsp.buf.declaration, opts)
-		end
-
-		if client:supports_method("textDocument/implementation") then
-			map("n", "gi", vim.lsp.buf.implementation, opts)
-		end
-
-		if client:supports_method("textDocument/completion") then
-			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-		end
-
-		if client:supports_method("textDocument/references") then
-			map("n", "gr", vim.lsp.buf.references, opts)
-		end
-
-		if client:supports_method("textDocument/typeDefinition") then
-			map("n", "gy", vim.lsp.buf.type_definition, opts)
-		end
-
-		vim.keymap.set("n", "K", function()
-			local max_width = math.max(20, math.floor(vim.api.nvim_win_get_width(0) * 0.5))
-			vim.lsp.buf.hover({ max_width = max_width })
-		end, opts)
-		map("n", "<leader>th", function()
-			vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-		end, { desc = "[t]oggle inlay [h]ints" })
-	end,
 })
 
 -- Thanks to u/SergioVim in the r/neovim August monthly dotfile review thread..
